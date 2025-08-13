@@ -1,0 +1,84 @@
+/* admin/assets/css/admin_style.css */
+
+body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    overflow-x: hidden; /* Ngăn thanh cuộn ngang */
+}
+
+#wrapper {
+    display: flex;
+    align-items: stretch;
+}
+
+#sidebar-wrapper {
+    min-height: 100vh;
+    width: 250px;
+    background-color: #1a1d20;
+    transition: margin .25s ease-out;
+}
+
+#sidebar-wrapper .sidebar-heading {
+    color: #fff;
+}
+
+#sidebar-wrapper .list-group-item {
+    border: none;
+    padding: 1rem 1.25rem;
+    color: #adb5bd;
+}
+
+#sidebar-wrapper .list-group-item:hover {
+    background-color: #343a40;
+    color: #fff;
+}
+
+#sidebar-wrapper .list-group-item.active {
+    background-color: #0d6efd; /* Màu xanh của Bootstrap */
+    color: #fff;
+    border-right: 5px solid #ffc107; /* Màu vàng để nhấn mạnh */
+}
+
+#page-content-wrapper {
+    min-width: 100vw;
+}
+
+#wrapper.toggled #sidebar-wrapper {
+    margin-left: -250px;
+}
+
+@media (min-width: 768px) {
+    #sidebar-wrapper {
+        margin-left: 0;
+    }
+
+    #page-content-wrapper {
+        min-width: 0;
+        width: 100%;
+    }
+
+    #wrapper.toggled #sidebar-wrapper {
+        margin-left: -250px;
+    }
+}
+/* Thêm vào cuối file */
+
+/* Hiệu ứng Fade In */
+#page-content-wrapper {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+#page-content-wrapper.fade-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.dashboard-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
